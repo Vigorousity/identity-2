@@ -278,9 +278,9 @@ function Identity2:OnInitialize()
     function self:SlashProcessor(input)
         self:RefreshConfig()
     
-        InterfaceOptionsFrame_OpenToCategory(generalOptions)
-		InterfaceOptionsFrame_OpenToCategory(profilesOptions)
-        InterfaceOptionsFrame_OpenToCategory(generalOptions)
+        Settings.OpenToCategory(generalOptions.name)
+		Settings.OpenToCategory(profilesOptions.name)
+        Settings.OpenToCategory(generalOptions.name)
     end
     
     self:RegisterEvent("CLUB_ADDED", "eventHandler")
@@ -748,7 +748,7 @@ function Identity2:AlterMessage(msg, channel)
     end
 end
 
-function Identity2:SendChatMessage(msg, system, language, channel, targetPlayer)
+function Identity2:C_ChatInfo_SendChatMessage(msg, system, language, channel, targetPlayer)
     if(self.db.profile.enabled) then
         if(system == "CHANNEL") then
             local id, name, instanceID = GetChannelName(channel)
@@ -777,10 +777,10 @@ function Identity2:SendChatMessage(msg, system, language, channel, targetPlayer)
     msg = string.sub(msg, 1, 255)
     
     -- call the original function through the self.hooks table
-    self.hooks["SendChatMessage"](msg, system, language, channel, targetPlayer)
+    self.hooks[C_ChatInfo]["SendChatMessage"](msg, system, language, channel, targetPlayer)
 end
 
-Identity2:RawHook("SendChatMessage", true)
+Identity2:RawHook(C_ChatInfo, "SendChatMessage", "C_ChatInfo_SendChatMessage", true)
 
 function Identity2:C_Club_SendMessage(clubId, streamId, message)
     if(self.db.profile.enabled) then
